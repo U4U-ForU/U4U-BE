@@ -40,19 +40,6 @@ public interface TradeCommentRepository extends JpaRepository<TradeComment, Long
     @Query("""
             select tradeComment
             from TradeComment tradeComment
-            join fetch tradeComment.tradePost
-            where tradeComment.author.id = :authorId
-              and tradeComment.status = :status
-            order by tradeComment.createdAt desc
-            """)
-    List<TradeComment> findAllWithTradePostByAuthorIdAndStatusOrderByCreatedAtDesc(
-            @Param("authorId") Long authorId,
-            @Param("status") TradeCommentStatus status
-    );
-
-    @Query("""
-            select tradeComment
-            from TradeComment tradeComment
             join fetch tradeComment.tradePost tradePost
             join fetch tradePost.author
             where tradeComment.author.id = :authorId
