@@ -94,7 +94,6 @@ public class SecurityConfig {
                                 // 보유 아이템
                                 .requestMatchers(HttpMethod.GET, "/api/items/me").authenticated()
                                 .requestMatchers(HttpMethod.GET, "/api/items/me/{itemId}").authenticated()
-                                .requestMatchers(HttpMethod.GET, "/api/items/me/trading").authenticated()
 
                                 // 관리자 - 아이템 조회
                                 .requestMatchers(HttpMethod.GET, "/api/admin/items").hasAuthority(Role.ADMIN.name())
