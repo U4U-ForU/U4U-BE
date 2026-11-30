@@ -3,10 +3,8 @@ package com.ufu.domain.item.presentation;
 import com.ufu.domain.item.presentation.dto.request.ItemSortType;
 import com.ufu.domain.item.presentation.dto.response.MyItemDetailResponse;
 import com.ufu.domain.item.presentation.dto.response.MyItemSummaryResponse;
-import com.ufu.domain.item.presentation.dto.response.MyTradingItemResponse;
 import com.ufu.domain.item.service.GetMyItemDetailService;
 import com.ufu.domain.item.service.GetMyItemListService;
-import com.ufu.domain.item.service.GetMyTradingItemListService;
 import com.ufu.domain.user.exception.UserNotFoundException;
 import com.ufu.global.security.auth.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +22,6 @@ import java.util.List;
 public class ItemController {
     private final GetMyItemListService getMyItemListService;
     private final GetMyItemDetailService getMyItemDetailService;
-    private final GetMyTradingItemListService getMyTradingItemListService;
 
     @GetMapping
     public List<MyItemSummaryResponse> getMyItems(
@@ -41,13 +38,6 @@ public class ItemController {
             @PathVariable String itemId
     ) {
         return getMyItemDetailService.execute(getUserId(customUserDetails), itemId);
-    }
-
-    @GetMapping("/trading")
-    public List<MyTradingItemResponse> getMyTradingItems(
-            @AuthenticationPrincipal CustomUserDetails customUserDetails
-    ) {
-        return getMyTradingItemListService.execute(getUserId(customUserDetails));
     }
 
     private Long getUserId(CustomUserDetails customUserDetails) {
