@@ -3,7 +3,7 @@ package com.ufu.domain.item.presentation;
 import com.ufu.domain.item.presentation.dto.request.ItemSortType;
 import com.ufu.domain.item.presentation.dto.response.MyItemDetailResponse;
 import com.ufu.domain.item.presentation.dto.response.MyItemSummaryResponse;
-import com.ufu.domain.item.presentation.dto.response.MyTradingItemGroupResponse;
+import com.ufu.domain.item.presentation.dto.response.MyTradingItemResponse;
 import com.ufu.domain.item.service.GetMyItemDetailService;
 import com.ufu.domain.item.service.GetMyItemListService;
 import com.ufu.domain.item.service.GetMyTradingItemListService;
@@ -44,7 +44,7 @@ public class ItemController {
     }
 
     @GetMapping("/trading")
-    public List<MyTradingItemGroupResponse> getMyTradingItems(
+    public List<MyTradingItemResponse> getMyTradingItems(
             @AuthenticationPrincipal CustomUserDetails customUserDetails
     ) {
         return getMyTradingItemListService.execute(getUserId(customUserDetails));

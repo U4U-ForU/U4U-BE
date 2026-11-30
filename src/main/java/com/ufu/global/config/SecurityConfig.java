@@ -98,6 +98,7 @@ public class SecurityConfig {
 
                                 // 관리자 - 아이템 조회
                                 .requestMatchers(HttpMethod.GET, "/api/admin/items").hasAuthority(Role.ADMIN.name())
+                                .requestMatchers(HttpMethod.GET, "/api/admin/items/{itemId}").hasAuthority(Role.ADMIN.name())
 
                                 // 관리자 - 아이템 제출 심사
                                 .requestMatchers(HttpMethod.GET, "/api/admin/items/submissions").hasAuthority(Role.ADMIN.name())

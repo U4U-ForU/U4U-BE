@@ -13,6 +13,14 @@ import java.util.Optional;
 public interface ItemRepository extends JpaRepository<Item, Long> {
     Optional<Item> findByItemId(String itemId);
 
+    @Query("""
+            select item
+            from Item item
+            join fetch item.creator
+            where item.itemId = :itemId
+            """)
+    Optional<Item> findWithCreatorByItemId(@Param("itemId") String itemId);
+
     boolean existsByName(String name);
 
     List<Item> findAllByItemIdIn(List<String> itemIds);

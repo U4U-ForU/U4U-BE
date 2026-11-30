@@ -62,4 +62,14 @@ public interface UserItemRepository extends JpaRepository<UserItem, Long> {
             @Param("userId") Long userId,
             @Param("itemId") String itemId
     );
+
+    @Query("""
+            select userItem
+            from UserItem userItem
+            join fetch userItem.item item
+            where userItem.user.id = :userId
+              and userItem.reservedQuantity > 0
+            order by item.approvedAt desc
+            """)
+    List<UserItem> findAllTradingByUserId(@Param("userId") Long userId);
 }
